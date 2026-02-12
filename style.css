@@ -1,0 +1,271 @@
+/* Reset y configuración base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 10px;
+}
+
+/* Contenedor principal de la app móvil */
+.app-container {
+    width: 100%;
+    max-width: 390px;
+    min-width: 360px;
+    background-color: #f5f5f5; /* Color de respaldo si la imagen no carga */
+    background-image: url('imagen.jpg'); /* Cambia 'tu-imagen.jpg' por el nombre de tu imagen */
+    background-size: cover; /* Ajusta la imagen para cubrir todo el contenedor */
+    background-position: center; /* Centra la imagen */
+    background-repeat: no-repeat; /* Evita que la imagen se repita */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Barra de estado */
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+    height: 50px;
+}
+
+.status-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.time {
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+}
+
+.icon-pump {
+    font-size: 18px;
+    color: #ff9500;
+}
+
+.status-right {
+    display: flex;
+    align-items: center;
+}
+
+.btn-back {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.btn-back:hover {
+    background: #f5f5f5;
+}
+
+/* Tarjeta del vehículo */
+.vehicle-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px;
+    margin: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vehicle-plate {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    color: #000;
+}
+
+.vehicle-model {
+    font-size: 16px;
+    text-align: center;
+    color: #333;
+}
+
+.vehicle-status {
+    font-size: 16px;
+    text-align: center;
+    color: #0f0f0f;
+}
+
+/* Sección de monto */
+.amount-section {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.amount-label {
+    font-size: 18px;
+    font-weight: bold;
+    color: #000;
+    text-align: left;
+}
+
+.amount-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 24px;
+    border: 1px solid #000;
+    border-radius: 8px;
+    text-align: left;  
+    background: #fff;
+    color: #000;
+    outline: none;
+    cursor: default;
+}
+
+.amount-input:focus {
+    border-color: #007bff;
+}
+
+/* Texto de instrucción */
+.instruction-text {
+    text-align: center;
+    color: #333;
+    font-size: 16px;
+    margin: 8px 16px;
+}
+
+/* Teclado numérico */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 16px;
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+
+.keypad-btn {
+    padding: 20px;
+    font-size: 24px;
+    font-weight: 500;
+    border: none;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #000;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    user-select: none;
+}
+
+.keypad-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.number-btn {
+    background: #ffffff;
+}
+
+.number-btn:hover {
+    background: #f8f8f8;
+}
+
+/* Botón OK */
+.ok-btn {
+    background: #dad8d8;
+    font-weight: 600;
+}
+
+.ok-btn:hover {
+    background: #dad8d8;
+}
+
+/* Botón OK ancho (ocupa toda la fila) */
+.ok-btn-wide {
+    grid-column: 1 / -1;
+}
+
+/* Botón borrar */
+.delete-btn {
+    background: #dad8d8;
+    color: #000;
+    font-size: 20px;
+}
+
+.delete-btn:hover {
+    background: #dad8d8;
+}
+
+/* Modal para mensajes */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 300px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content p {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.modal-content .success {
+    color: #28a745;
+}
+
+.modal-content .error {
+    color: #dc3545;
+}
+
+.modal-close-btn {
+    background: #007bff;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.modal-close-btn:hover {
+    background: #0056b3;
+}

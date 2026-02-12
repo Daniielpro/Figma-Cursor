@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Combustible</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Contenedor principal de la app móvil -->
+    <div class="app-container">
+        <!-- Barra de estado simulada -->
+        <div class="status-bar">
+            <div class="status-left">
+                <span class="time">9:41</span>
+                <span class="icon-pump">⛽</span>
+            </div>
+            <div class="status-right">
+                <button class="btn-back">←</button>
+            </div>
+        </div>
+
+        <!-- Tarjeta central con información del vehículo -->
+        <div class="vehicle-card">
+            <!-- Placa del vehículo -->
+            <div class="vehicle-plate">PBK-7832</div>
+            
+            <!-- Modelo del vehículo -->
+            <div class="vehicle-model">Toyota Fortuner</div>
+            
+            <!-- Estado del vehículo -->
+            <div class="vehicle-status">Estado: Al dia</div>
+            
+            <!-- Sección de monto -->
+            <div class="amount-section">
+                <label class="amount-label">Monto $</label>
+                <input 
+                    type="text" 
+                    id="amount-input" 
+                    class="amount-input" 
+                    value="0" 
+                    readonly
+                    inputmode="none"
+                >
+            </div>
+        </div>
+
+        <!-- Texto de instrucción -->
+        <div class="instruction-text">
+            Introducir el monto a consumir
+        </div>
+
+        <!-- Teclado numérico -->
+        <div class="keypad">
+            <!-- Fila 1: 1, 2, 3 -->
+            <button class="keypad-btn number-btn" data-value="1">1</button>
+            <button class="keypad-btn number-btn" data-value="2">2</button>
+            <button class="keypad-btn number-btn" data-value="3">3</button>
+            
+            <!-- Fila 2: 4, 5, 6 -->
+            <button class="keypad-btn number-btn" data-value="4">4</button>
+            <button class="keypad-btn number-btn" data-value="5">5</button>
+            <button class="keypad-btn number-btn" data-value="6">6</button>
+            
+            <!-- Fila 3: 7, 8, 9 -->
+            <button class="keypad-btn number-btn" data-value="7">7</button>
+            <button class="keypad-btn number-btn" data-value="8">8</button>
+            <button class="keypad-btn number-btn" data-value="9">9</button>
+            
+            <!-- Fila 4: OK, 0, Borrar -->
+            <button class="keypad-btn ok-btn" id="ok-btn">OK</button>
+            <button class="keypad-btn number-btn" data-value="0">0</button>
+            <button class="keypad-btn delete-btn" id="delete-btn">⌫</button>
+        </div>
+
+        <!-- Modal para mensajes (confirmación/error) -->
+        <div class="modal" id="modal">
+            <div class="modal-content">
+                <p id="modal-message"></p>
+                <button class="modal-close-btn" id="modal-close">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
